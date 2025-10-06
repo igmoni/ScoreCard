@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BasketBall ScoreCard</title>
+    <style>
+      /* ✅ Better default box-sizing */
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #f3f3f3;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      /* ✅ Card styling improved */
+      .card {
+        font-weight: bold;
+        display: flex;
+        color: white;
+        text-align: center;
+        justify-content: space-evenly;
+        background-color: #1c0e52;
+        margin: 50px auto;
+        width: 450px;
+        border-radius: 15px;
+        padding: 30px 60px;
+      }
+
+      .btn {
+        background: none;
+        border: 2px solid white;
+        border-radius: 5px;
+        color: white;
+        padding: 7px 14px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      /* ✅ Hover effect added */
+      .btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .p-1,
+      .p-2 {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+      }
+
+      .score {
+        background-color: rgba(228, 54, 1, 0.895);
+        width: 150px;
+        height: 100px;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 42px;
+        transition: 0.3s;
+      }
+
+      .btn-grp {
+        margin-bottom: 20px;
+      }
+
+      #foul,
+      #foul1 {
+        background-color: red;
+        color: white;
+        border: 2px solid white;
+        padding: 5px 10px;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      #foul:hover,
+      #foul1:hover {
+        background-color: darkred;
+      }
+
+      /* ✅ NEW GAME button centered */
+      .new-game {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+      #ng {
+        background-color: rgb(0, 200, 0);
+        padding: 12px 25px;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      #ng:hover {
+        background-color: rgb(0, 150, 0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <!-- HOME SECTION -->
+      <div class="p-1">
+        <h1>HOME</h1>
+        <h2 class="score" id="s1">0</h2>
+        <div class="btn-grp">
+          <button class="btn" onclick="updateScore('home', 1)">+1</button>
+          <button class="btn" onclick="updateScore('home', 2)">+2</button>
+          <button class="btn" onclick="updateScore('home', 3)">+3</button>
+        </div>
+        <button id="foul" onclick="updateScore('home', -1)">Foul</button>
+      </div>
+
+      <!-- GUEST SECTION -->
+      <div class="p-2">
+        <h1>GUEST</h1>
+        <h2 class="score" id="s2">0</h2>
+        <div class="btn-grp">
+          <button class="btn" onclick="updateScore('guest', 1)">+1</button>
+          <button class="btn" onclick="updateScore('guest', 2)">+2</button>
+          <button class="btn" onclick="updateScore('guest', 3)">+3</button>
+        </div>
+        <button id="foul1" onclick="updateScore('guest', -1)">Foul</button>
+      </div>
+    </div>
+
+    <!-- ✅ New Game button now centered -->
+    <div class="new-game">
+      <button id="ng" onclick="newGame()">NEW GAME</button>
+    </div>
+
+    <script>
+      let sc1 = document.getElementById("s1");
+      let sc2 = document.getElementById("s2");
+      let count1 = 0;
+      let count2 = 0;
+
+      /* ✅ Single function to update scores */
+      function updateScore(team, points) {
+        if (team === "home") {
+          count1 += points;
+          if (count1 < 0) count1 = 0; // Prevent negative scores
+          sc1.textContent = count1;
+        } else {
+          count2 += points;
+          if (count2 < 0) count2 = 0;
+          sc2.textContent = count2;
+        }
+        checkLead();
+      }
+
+      /* ✅ Highlight leading team, reset colors if equal */
+      function checkLead() {
+        if (count1 > count2) {
+          sc1.style.background = "green";
+          sc2.style.background = "rgba(228, 54, 1, 0.895)";
+        } else if (count2 > count1) {
+          sc2.style.background = "green";
+          sc1.style.background = "rgba(228, 54, 1, 0.895)";
+        } else {
+          sc1.style.background = sc2.style.background = "rgba(228, 54, 1, 0.895)";
+        }
+      }
+
+      /* ✅ Reset everything for new game */
+      function newGame() {
+        count1 = 0;
+        count2 = 0;
+        sc1.textContent = count1;
+        sc2.textContent = count2;
+        checkLead();
+      }
+    </script>
+  </body>
+</html>
